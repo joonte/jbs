@@ -17,6 +17,9 @@ if(Is_Error(System_Load('modules/Authorisation.mod')))
   return ERROR | @Trigger_Error(500);
 #-------------------------------------------------------------------------------
 #-------------------------------------------------------------------------------
+if(!Preg_Match('/^[a-zA-Z]+$/u',$TableID))
+	return ERROR | @Trigger_Error(400);
+#-------------------------------------------------------------------------------
 $Notice = DB_Select(SPrintF('%sOwners',$TableID),Array('ID','UserNotice','UserID'),Array('UNIQ','ID'=>$RowID));
 #-------------------------------------------------------------------------------
 switch(ValueOf($Notice)){
